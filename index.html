@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificación de Boda — Fundamentos de Administración</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6D2E46;
+    --rose: #A26769;
+    --cream: #ECE2D0;
+    --gold: #C9A84C;
+    --dark: #2D1B2E;
+    --white: #FFFFFF;
+    --light-bg: #F9F3EE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(45,27,46,0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.5rem;
+    gap: 0.5rem;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1rem;
+    white-space: nowrap;
+    font-style: italic;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: var(--gold); color: var(--dark); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 6rem 1.5rem 3rem;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(109,46,70,0.5) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(162,103,105,0.4) 0%, transparent 70%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .hero-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    font-weight: 500;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    color: var(--white);
+    line-height: 1.05;
+    font-weight: 900;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--cream);
+    margin-top: 0.8rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .gold-line {
+    width: 120px; height: 3px;
+    background: var(--gold);
+    margin: 1.5rem 0;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.7rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--cream);
+    font-size: 0.9rem;
+  }
+  .hero-detail .icon { font-size: 1.2rem; }
+  .hero-footer {
+    margin-top: 2.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(109,46,70,0.4);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--cream);
+    text-align: center;
+    animation: fadeUp 0.7s 0.5s ease both;
+    line-height: 1.6;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 4rem 1.5rem; }
+  .container { max-width: 960px; margin: 0 auto; }
+  .section-header {
+    background: var(--burgundy);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: 700;
+    padding: 1rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+  }
+  .section-body {
+    background: var(--white);
+    border-radius: 0 0 8px 8px;
+    padding: 2rem 1.5rem;
+    box-shadow: 0 4px 30px rgba(45,27,46,0.08);
+  }
+
+  /* ─── OVERVIEW CARDS ─── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .overview-card {
+    background: var(--white);
+    border: 1.5px solid var(--rose);
+    border-radius: 10px;
+    padding: 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    box-shadow: 0 3px 15px rgba(109,46,70,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .overview-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(109,46,70,0.15); }
+  .overview-card .card-icon { font-size: 2rem; flex-shrink: 0; }
+  .overview-card .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--burgundy);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .overview-card .card-body { font-size: 0.85rem; color: var(--dark); line-height: 1.5; }
+  .budget-banner {
+    background: var(--gold);
+    color: var(--white);
+    text-align: center;
+    padding: 1rem;
+    border-radius: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── COTIZACIONES ─── */
+  .quote-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 0.5rem;
+    border-bottom: 1px solid #f0e8e0;
+    transition: background 0.15s;
+  }
+  .quote-item:last-child { border-bottom: none; }
+  .quote-item:hover { background: var(--light-bg); border-radius: 6px; }
+  .quote-num {
+    background: var(--burgundy);
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 32px; height: 32px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .quote-info { flex: 1; min-width: 0; }
+  .quote-name { font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+  .quote-provider { font-size: 0.75rem; color: var(--rose); margin-top: 0.1rem; }
+  .quote-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ─── CHART ─── */
+  #chart-section { background: var(--cream); }
+  .chart-wrap {
+    background: var(--white);
+    border-radius: 0 0 8px 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 30px rgba(45,27,46,0.08);
+    overflow-x: auto;
+  }
+  .bar-chart { display: flex; flex-direction: column; gap: 0.7rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.7rem; }
+  .bar-label {
+    font-size: 0.72rem;
+    color: var(--dark);
+    width: 110px;
+    min-width: 110px;
+    text-align: right;
+    line-height: 1.3;
+  }
+  .bar-track {
+    flex: 1;
+    background: #f0e8e0;
+    border-radius: 4px;
+    height: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 0.7rem;
+    color: white;
+    font-weight: 600;
+    white-space: nowrap;
+    animation: growBar 1s ease both;
+    animation-delay: var(--delay, 0s);
+    transform-origin: left;
+  }
+  @keyframes growBar {
+    from { width: 0 !important; }
+  }
+  .chart-note { font-size: 0.72rem; color: var(--rose); font-style: italic; margin-top: 1.2rem; }
+
+  /* ─── CONCLUSIONES ─── */
+  #conclusiones { background: var(--dark); }
+  #conclusiones .section-header { background: rgba(109,46,70,0.8); }
+  #conclusiones .section-body { background: rgba(255,255,255,0.05); border-radius: 0 0 8px 8px; padding: 2rem 1.5rem; }
+  .conclusion-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .conclusion-item {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    color: var(--cream); font-size: 0.9rem; line-height: 1.5;
+    animation: fadeUp 0.5s ease both;
+  }
+  .conclusion-item .ci-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .quote-banner {
+    margin-top: 1.5rem;
+    background: var(--burgundy);
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-size: clamp(0.85rem, 2.5vw, 1rem);
+  }
+
+  /* ─── TEAM ─── */
+  #equipo { background: var(--light-bg); }
+  #equipo .section-header { background: var(--dark); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .team-card {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 0.6rem; padding: 1.5rem 1rem;
+    background: var(--white); border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(45,27,46,0.08);
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .team-card:hover { transform: translateY(-4px); }
+  .team-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--burgundy);
+    color: var(--white);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+  .team-footer {
+    margin-top: 1.5rem;
+    background: var(--gold);
+    color: var(--white);
+    text-align: center;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 600px) {
+    nav { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .nav-links { justify-content: flex-start; }
+    .bar-label { width: 80px; min-width: 80px; font-size: 0.65rem; }
+    .quote-value { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Planificación de Boda</span>
+  <div class="nav-links">
+    <a href="#overview">Visión</a>
+    <a href="#cotizaciones">Cotizaciones</a>
+    <a href="#chart-section">Presupuesto</a>
+    <a href="#conclusiones">Conclusiones</a>
+    <a href="#equipo">Equipo</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <p class="hero-tag">Fundamentos de Administración · Primer Semestre · 2026</p>
+    <h1 class="hero-title">Planificación<br>de Boda</h1>
+    <p class="hero-subtitle">Juan Pablo Giménez &amp; Ana María Gómez 💍</p>
+    <div class="gold-line"></div>
+    <div class="hero-details">
+      <div class="hero-detail"><span class="icon">📅</span><span>18 de Diciembre de 2026</span></div>
+      <div class="hero-detail"><span class="icon">📍</span><span>Cali, Colombia</span></div>
+      <div class="hero-detail"><span class="icon">👥</span><span>200 Invitados · Boda Civil</span></div>
+      <div class="hero-detail"><span class="icon">💰</span><span>Presupuesto: $18.000.000 COP</span></div>
+      <div class="hero-detail"><span class="icon">✈️</span><span>Luna de Miel: Costa Atlántica</span></div>
+    </div>
+    <div class="hero-footer">
+      <strong>Equipo:</strong> Francia Ramírez &nbsp;·&nbsp; Valentina Jaramillo &nbsp;·&nbsp; Verónica Arias &nbsp;·&nbsp; Paola Agodelo &nbsp;·&nbsp; Leidy Dávalos
+    </div>
+  </div>
+</section>
+
+<!-- VISIÓN GENERAL -->
+<section id="overview" style="background: var(--cream);">
+  <div class="container">
+    <div class="section-header">Visión General del Evento</div>
+    <div class="section-body">
+      <div class="overview-grid">
+        <div class="overview-card">
+          <div class="card-icon">💍</div>
+          <div><div class="card-title">Pareja</div><div class="card-body">Juan Pablo Giménez<br>&amp; Ana María Gómez</div></div>
+        </div>
+        <div class="overview-card">
+          <div class="card-icon">📍</div>
+          <div><div class="card-title">Fecha &amp; Lugar</div><div class="card-body">18 Dic 2026<br>Cali, Colombia</div></div>
+        </div>
+        <div class="overview-card">
+          <div class="card-icon">🎊</div>
+          <div><div class="card-title">Invitados</div><div class="card-body">200 personas<br>Boda Civil</div></div>
+        </div>
+        <div class="overview-card">
+          <div class="card-icon">✈️</div>
+          <div><div class="card-title">Luna de Miel</div><div class="card-body">Costa Atlántica<br>2 días, 1 noche</div></div>
+        </div>
+      </div>
+      <div class="budget-banner">💰 PRESUPUESTO TOTAL: $18.000.000 COP</div>
+    </div>
+  </div>
+</section>
+
+<!-- COTIZACIONES -->
+<section id="cotizaciones" style="background: var(--white);">
+  <div class="container">
+    <div class="section-header">Cotizaciones — Servicios Principales</div>
+    <div class="section-body">
+      <div class="quote-item">
+        <div class="quote-num">01</div>
+        <div class="quote-info"><div class="quote-name">Traje del Novio</div><div class="quote-provider">Temu · Talla M + Calzado 39</div></div>
+        <div class="quote-value">$54.221</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num">02</div>
+        <div class="quote-info"><div class="quote-name">Vestido de la Novia</div><div class="quote-provider">Temu · Talla M + Tacones 37</div></div>
+        <div class="quote-value">$89.221</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num">03</div>
+        <div class="quote-info"><div class="quote-name">Argollas de Matrimonio</div><div class="quote-provider">Instagram · Argollas matrimonio</div></div>
+        <div class="quote-value">$510.000</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num">04</div>
+        <div class="quote-info"><div class="quote-name">Asesor de Imagen / Maquillaje</div><div class="quote-provider">Carolina FG Makeup · Prueba + maquillaje + peinado</div></div>
+        <div class="quote-value">$600.000</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num">05</div>
+        <div class="quote-info"><div class="quote-name">Transporte de Novios</div><div class="quote-provider">Check In Autos · Servicio por día</div></div>
+        <div class="quote-value">$190.000</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num">06</div>
+        <div class="quote-info"><div class="quote-name">Matrimonio Civil</div><div class="quote-provider">Notaría 21 Cali · Trámite civil</div></div>
+        <div class="quote-value">$100.000</div>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:1.5rem;">Cotizaciones — Servicios Adicionales</div>
+    <div class="section-body">
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">07</div>
+        <div class="quote-info"><div class="quote-name">Paquete Todo Incluido (Decoración, Salón, Cena)</div><div class="quote-provider">Peniche Bodas y Eventos</div></div>
+        <div class="quote-value">$8.000.000</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">08</div>
+        <div class="quote-info"><div class="quote-name">Torta Nupcial Invitados</div><div class="quote-provider">Productos Sanín · 13 tortas × 16 porciones = 208</div></div>
+        <div class="quote-value">$349.700</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">09</div>
+        <div class="quote-info"><div class="quote-name">Mariachis</div><div class="quote-provider">Mariachis Pacho Villa · Experiencia musical en vivo</div></div>
+        <div class="quote-value">$250.000</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">10</div>
+        <div class="quote-info"><div class="quote-name">Invitación Virtual (200 personas)</div><div class="quote-provider">Canva · Diseño digital</div></div>
+        <div class="quote-value">$0</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">11</div>
+        <div class="quote-info"><div class="quote-name">Tiquetes &amp; Luna de Miel</div><div class="quote-provider">CAJAMAG · 2 días 1 noche, Costa Atlántica</div></div>
+        <div class="quote-value">$2.552.302</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">12</div>
+        <div class="quote-info"><div class="quote-name">Gastos Imprevistos</div><div class="quote-provider">Reserva de contingencia</div></div>
+        <div class="quote-value">$853.556</div>
+      </div>
+      <div class="quote-item">
+        <div class="quote-num" style="background:var(--dark)">13</div>
+        <div class="quote-info"><div class="quote-name">Contrato de Planificación</div><div class="quote-provider">Honorarios planeadores</div></div>
+        <div class="quote-value">$5.500.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRÁFICO -->
+<section id="chart-section">
+  <div class="container">
+    <div class="section-header">Distribución del Presupuesto</div>
+    <div class="chart-wrap">
+      <div class="bar-chart" id="barChart"></div>
+      <p class="chart-note">* Cotización académica — precios aproximados de mercado en Cali 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+  <div class="container">
+    <div class="section-header">Resumen y Conclusiones</div>
+    <div class="section-body">
+      <div class="conclusion-list">
+        <div class="conclusion-item"><span class="ci-icon">✅</span><span>Presupuesto total cubierto: <strong>$18.000.000 COP</strong> exactos distribuidos en 13 ítems.</span></div>
+        <div class="conclusion-item"><span class="ci-icon">📋</span><span>13 ítems cotizados con proveedores reales de Cali y enlaces de evidencia por cada categoría.</span></div>
+        <div class="conclusion-item"><span class="ci-icon">🔍</span><span>Investigación con links, imágenes y evidencia real por cada servicio cotizado.</span></div>
+        <div class="conclusion-item"><span class="ci-icon">💡</span><span>Invitación virtual en <strong>Canva</strong> con ahorro total en costos de impresión.</span></div>
+        <div class="conclusion-item"><span class="ci-icon">🎯</span><span>Paquete todo incluido de <strong>Peniche Bodas y Eventos</strong> cubre decoración, salón y cena.</span></div>
+        <div class="conclusion-item"><span class="ci-icon">🌴</span><span>Luna de miel en <strong>Costa Atlántica</strong> — 2 días, 1 noche con plan romántico completo.</span></div>
+      </div>
+      <div class="quote-banner">"La planificación es el primer paso hacia una boda perfecta" 💐</div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="container">
+    <div class="section-header">Integrantes del Equipo</div>
+    <div class="section-body">
+      <div class="team-grid">
+        <div class="team-card"><div class="team-num">1</div><div class="team-name">Francia Ramírez</div></div>
+        <div class="team-card"><div class="team-num">2</div><div class="team-name">Valentina Jaramillo</div></div>
+        <div class="team-card"><div class="team-num">3</div><div class="team-name">Verónica Arias</div></div>
+        <div class="team-card"><div class="team-num">4</div><div class="team-name">Paola Agodelo</div></div>
+        <div class="team-card"><div class="team-num">5</div><div class="team-name">Leidy Dávalos</div></div>
+      </div>
+      <div class="team-footer">Primer Semestre · Fundamentos de Administración · 2026</div>
+    </div>
+  </div>
+</section>
+
+<footer>Planificación de Boda · Juan Pablo Giménez &amp; Ana María Gómez · 18 Dic 2026 · Cali, Colombia</footer>
+
+<script>
+  // Bar chart data
+  const data = [
+    { label: "Paquete Eventos", value: 8000000, color: "#6D2E46" },
+    { label: "Planificación", value: 5500000, color: "#2D1B2E" },
+    { label: "Luna de Miel", value: 2552302, color: "#A26769" },
+    { label: "Imprevistos", value: 853556, color: "#C9A84C" },
+    { label: "Argollas", value: 510000, color: "#7B9EA6" },
+    { label: "Maquillaje", value: 600000, color: "#8B6B8A" },
+    { label: "Torta", value: 349700, color: "#C4845A" },
+    { label: "Novia+Novio", value: 143442, color: "#6B9E82" },
+    { label: "Mariachis", value: 250000, color: "#9B7EC8" },
+    { label: "Transporte", value: 190000, color: "#5B8FA8" },
+    { label: "Matrim. Civil", value: 100000, color: "#A8A05B" },
+  ];
+  const max = Math.max(...data.map(d => d.value));
+  const fmt = v => '$' + v.toLocaleString('es-CO');
+
+  const chart = document.getElementById('barChart');
+  data.forEach((d, i) => {
+    const pct = (d.value / max * 100).toFixed(1);
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `
+      <div class="bar-label">${d.label}</div>
+      <div class="bar-track">
+        <div class="bar-fill" style="width:${pct}%; background:${d.color}; --delay:${i*0.08}s">
+          ${fmt(d.value)}
+        </div>
+      </div>`;
+    chart.appendChild(row);
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.conclusion-item').forEach((el, i) => {
+    el.style.animationDelay = `${i * 0.1}s`;
+    el.style.animationPlayState = 'paused';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
